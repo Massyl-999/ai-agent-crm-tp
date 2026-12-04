@@ -8,7 +8,7 @@ import { HttpAgent } from "@ag-ui/client";
 const runtime = new CopilotRuntime({
   agents: {
     library_agent: new HttpAgent({
-      url: "http://127.0.0.1:8001/agent",
+      url: process.env.DJANGO_AGENT_URL ?? "http://127.0.0.1:8000/api/agent/",
     }),
   },
   runner: new InMemoryAgentRunner(),

@@ -148,3 +148,5 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
+
+FASTAPI_AGENT_URL = "http://127.0.0.1:8001/agent"
