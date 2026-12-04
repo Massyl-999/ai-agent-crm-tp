@@ -1,11 +1,15 @@
 "use client";
 
-import { CopilotKitProvider } from "@copilotkit/react-core/v2";
+import { CopilotKit } from "@copilotkit/react-core/v2";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <CopilotKitProvider runtimeUrl="http://localhost:8001/copilotkit">
+    <CopilotKit
+      runtimeUrl="/api/copilotkit"
+      agent="library_agent"
+      useSingleEndpoint={false}
+    >
       {children}
-    </CopilotKitProvider>
+    </CopilotKit>
   );
 }
