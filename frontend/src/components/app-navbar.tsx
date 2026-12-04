@@ -8,8 +8,8 @@ export function AppNavbar() {
         Gestion de bibliothèque
       </h1>
 
-      <Button asChild>
-        <Link href="/login">Se connecter</Link>
+      <Button nativeButton={false} render={<Link href="/login" />}>
+        Se connecter
       </Button>
     </header>
   );
