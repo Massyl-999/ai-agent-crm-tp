@@ -1,9 +1,41 @@
 "use client";
 
+import { useState } from "react";
 import { CopilotSidebar } from "@copilotkit/react-core/v2";
 import { Button } from "@/components/ui/button";
 
+type CounterAction = "increment" | "decrement";
+
 export default function HomePage() {
+  const [count, setCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function updateCounter(action: CounterAction) {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(`/api/counter/${action}`, {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("La communication avec le serveur a échoué.");
+      }
+
+      const data: { delta: number } = await response.json();
+
+      setCount((previousCount) => previousCount + data.delta);
+    } catch {
+      setError(
+        "Impossible de communiquer avec FastAPI. Vérifie que le serveur FastAPI est démarré."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
     <>
       <section className="mx-auto max-w-4xl">
@@ -38,7 +70,36 @@ export default function HomePage() {
           </article>
         </div>
 
-        <Button className="mt-8">Ajouter un livre</Button>
+        <section className="mt-8 rounded-lg border bg-white p-6 shadow-sm">
+          <h3 className="text-xl font-bold text-slate-900">
+            Compteur FastAPI
+          </h3>
+
+          <p className="mt-2 text-slate-600">
+            Les boutons appellent Next.js, qui appelle ensuite FastAPI.
+          </p>
+
+          <p className="my-6 text-5xl font-bold text-blue-600">{count}</p>
+
+          <div className="flex flex-wrap gap-3">
+            <Button
+              variant="outline"
+              disabled={isLoading}
+              onClick={() => updateCounter("decrement")}
+            >
+              − Diminuer
+            </Button>
+
+            <Button
+              disabled={isLoading}
+              onClick={() => updateCounter("increment")}
+            >
+              + Augmenter
+            </Button>
+          </div>
+
+          {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+        </section>
       </section>
 
       <CopilotSidebar />
