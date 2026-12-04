@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { AuthControls } from "@/components/auth-controls";
 
 export function AppNavbar() {
   return (
@@ -8,9 +7,7 @@ export function AppNavbar() {
         Gestion de bibliothèque
       </h1>
 
-      <Button nativeButton={false} render={<Link href="/login" />}>
-        Se connecter
-      </Button>
+      <AuthControls />
     </header>
   );
 }
